@@ -86,8 +86,6 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  var LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5C6.6 5.6 4.5 9.9 4.5 13.9c0 3.7 2.8 6.8 6.5 7.3V23h2v-1.8c3.7-.5 6.5-3.6 6.5-7.3 0-4-2.1-8.3-7.5-12.4z"/><path d="M12 6v14.5" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/></svg>';
-  var LEAF_COLORS = ['#C8601E', '#D9A441', '#9C4A1A', '#E08A3C', '#7A3B16'];
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -125,29 +123,29 @@
 
   // ── Theme decorations (CSS for each theme lives in index.html) ──
   var THEMES = {
-    thanksgiving: function () {
+    christmas: function () {
       if (reducedMotion()) return;
-      var layer = el('div', 'tg-leaves');
+      var layer = el('div', 'xm-snow');
       layer.setAttribute('aria-hidden', 'true');
       [
-        { left: 6,  dur: 19, delay: 0,  size: 18, sway: 3.2 },
-        { left: 24, dur: 26, delay: 7,  size: 13, sway: 4.1 },
-        { left: 47, dur: 22, delay: 13, size: 20, sway: 3.6 },
-        { left: 68, dur: 28, delay: 3,  size: 14, sway: 4.6 },
-        { left: 86, dur: 21, delay: 10, size: 17, sway: 3.9 },
-        { left: 36, dur: 31, delay: 18, size: 12, sway: 5.0 }
-      ].forEach(function (l, idx) {
-        var leaf = el('div', 'tg-leaf');
-        leaf.style.left = l.left + '%';
-        leaf.style.animationDuration = l.dur + 's';
-        leaf.style.animationDelay = l.delay + 's';
-        var sway = el('div', 'tg-leaf-sway');
-        sway.style.animationDuration = l.sway + 's';
-        sway.style.width = sway.style.height = l.size + 'px';
-        sway.style.color = LEAF_COLORS[idx % LEAF_COLORS.length];
-        sway.innerHTML = LEAF;
-        leaf.appendChild(sway);
-        layer.appendChild(leaf);
+        { left: 4,  dur: 18, delay: 0,  size: 16, sway: 3.4 },
+        { left: 15, dur: 25, delay: 9,  size: 11, sway: 4.2 },
+        { left: 28, dur: 21, delay: 4,  size: 14, sway: 3.8 },
+        { left: 41, dur: 29, delay: 14, size: 10, sway: 4.8 },
+        { left: 53, dur: 20, delay: 2,  size: 18, sway: 3.3 },
+        { left: 66, dur: 27, delay: 11, size: 12, sway: 4.5 },
+        { left: 78, dur: 23, delay: 6,  size: 15, sway: 3.9 },
+        { left: 91, dur: 30, delay: 16, size: 11, sway: 5.0 }
+      ].forEach(function (f) {
+        var flake = el('div', 'xm-flake');
+        flake.style.left = f.left + '%';
+        flake.style.animationDuration = f.dur + 's';
+        flake.style.animationDelay = f.delay + 's';
+        var sway = el('span', 'xm-flake-sway', '❄');
+        sway.style.animationDuration = f.sway + 's';
+        sway.style.fontSize = f.size + 'px';
+        flake.appendChild(sway);
+        layer.appendChild(flake);
       });
       document.body.appendChild(layer);
     }
@@ -161,15 +159,8 @@
     var count = fall ? 42 : 64;
     for (var k = 0; k < count; k++) {
       var piece = el('span', 'pi-piece ' + (fall ? 'pi-piece--fall' : 'pi-piece--rise'));
-      if (cfg.leaves) {
-        piece.innerHTML = LEAF;
-        piece.style.color = LEAF_COLORS[k % LEAF_COLORS.length];
-        var s = (14 + Math.random() * 18).toFixed(0) + 'px';
-        piece.style.width = piece.style.height = s;
-      } else {
-        piece.textContent = cfg.glyphs[k % cfg.glyphs.length];
-        piece.style.fontSize = (0.8 + Math.random() * 1.4).toFixed(2) + 'rem';
-      }
+      piece.textContent = cfg.glyphs[k % cfg.glyphs.length];
+      piece.style.fontSize = (0.8 + Math.random() * 1.4).toFixed(2) + 'rem';
       piece.style.left = (Math.random() * 100).toFixed(1) + '%';
       piece.style.setProperty('--dx', ((Math.random() * 240) - 120).toFixed(0) + 'px');
       piece.style.setProperty('--rot', (Math.floor(Math.random() * 720) + 240) * (Math.random() < 0.5 ? -1 : 1) + 'deg');
