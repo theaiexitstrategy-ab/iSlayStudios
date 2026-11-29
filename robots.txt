@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Private / non-public areas
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /thank-you.html
+Disallow: /scripts/
+
+Sitemap: https://www.islaystudiosllc.com/sitemap.xml

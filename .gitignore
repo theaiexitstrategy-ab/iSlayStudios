@@ -26,3 +26,7 @@
 !images/
 !images/**/
 !images/**/*
+!robots.txt
+!sitemap.xml
+!scripts/
+!scripts/generate-sitemap.mjs
