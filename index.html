@@ -205,13 +205,13 @@ html.no-site-banner nav{top:0;}
   .pi-card{padding:48px 40px 32px;max-width:460px;}
   .pi-avatar{width:150px;height:150px;}
 }
-/* New Barber Alert uses the base gold intro styles (no overrides). */
-/* Thanksgiving — burnt orange accent on harvest gold, deep brown card */
-.promo-intro--thanksgiving{--pi-accent:#D2691E;--pi-accent-rgb:210,105,30;--pi-chrome:#ECC172;}
-.promo-intro--thanksgiving .pi-card{background:linear-gradient(170deg,#1E120A 0%,#0A0706 70%);}
-.promo-intro--thanksgiving .pi-hero{background:linear-gradient(135deg,#ECC172 0%,#D9A441 35%,#D2691E 75%,#B8561A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 24px rgba(210,105,30,0.35));}
-.promo-intro--thanksgiving .btn-ghost{color:#ECC172;border-color:rgba(236,193,114,0.3);}
-.promo-intro--thanksgiving .btn-ghost:hover{color:#D2691E;border-color:#D2691E;}
+/* Christmas — crimson accent on gold, deep evergreen card */
+.promo-intro--christmas{--pi-accent:#C8102E;--pi-accent-rgb:200,16,46;--pi-chrome:#EED27A;}
+.promo-intro--christmas .pi-card{background:linear-gradient(170deg,#0F2A1C 0%,#050806 70%);}
+.promo-intro--christmas .pi-hero{background:linear-gradient(135deg,#EED27A 0%,#D4AF37 40%,#C8102E 80%,#8E0B20 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 24px rgba(200,16,46,0.35));}
+.promo-intro--christmas .btn-ghost{color:#EED27A;border-color:rgba(238,210,122,0.3);}
+.promo-intro--christmas .btn-ghost:hover{color:#E8334F;border-color:#E8334F;}
+.promo-intro--christmas .pi-piece--fall{color:#fff;}
 
 /* ── NAV ── */
 nav{position:fixed;top:34px;left:0;right:0;z-index:500;padding:22px 60px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s;}
@@ -818,141 +818,36 @@ html.hw-promo-bar .hwp-bar{display:flex;align-items:center;gap:10px;width:100%;p
   .hwe-gcal{text-align:left;}
 }
 
-/* ── JAASLYCEZZ — "New" chip on her team card + profile panel (#jaaslycezz).
-   Uses the site gold via --jz-accent. Permanent — not tied to any promo window. ── */
-.ac-new-badge{
-  position:absolute;top:12px;left:12px;z-index:2;
-  background:var(--gold);color:#060606;
-  font-size:0.42rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;
-  padding:4px 10px;
-  box-shadow:0 0 18px rgba(var(--gold-rgb),0.5);
-  transition:opacity 0.3s;
+/* ── THEME: christmas — html.theme-christmas, set by js/promos.js for the
+   "christmas-2026" window (Nov 28 – Dec 26, 2026 Central). Deepens the blacks
+   toward evergreen and adds crimson as an accent only, so the black + gold
+   brand still reads. Snowfall layer is built by THEMES.christmas. ── */
+html.theme-christmas{
+  --gold:#D4AF37;
+  --gold-rgb:212,175,55;
+  --gold-light:#EED27A;
+  --black:#050806;
+  --dark:#0A110D;
+  --card:#0D1511;
+  --card2:#121D17;
+  --muted:#6F8077;
+  --xm-red:#C8102E;
+  --xm-red-rgb:200,16,46;
+  --xm-green:#1F5C3A;
+  --xm-green-rgb:31,92,58;
 }
-.artist-card.expanded .ac-new-badge{opacity:0;}
-.jz-profile{
-  --jz-accent:var(--gold);--jz-accent-rgb:var(--gold-rgb);--jz-accent-light:var(--gold-light);
-  position:relative;margin-top:40px;
-  display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"hero" "body" "gallery";
-  background:var(--card);
-  border:1px solid rgba(var(--jz-accent-rgb),0.55);
-  box-shadow:0 0 60px rgba(var(--jz-accent-rgb),0.12);
-  scroll-margin-top:96px;
-}
-.jz-profile:focus{outline:none;}
-.jz-profile::before{
-  content:'';position:absolute;top:-1px;left:0;right:0;height:2px;z-index:1;
-  background:linear-gradient(90deg,transparent,var(--jz-accent-light),var(--jz-accent),var(--jz-accent-light),transparent);
-}
-.jz-hero{grid-area:hero;background:#000;border-bottom:1px solid rgba(var(--jz-accent-rgb),0.4);}
-.jz-hero img{display:block;width:100%;height:auto;}
-.jz-body{grid-area:body;min-width:0;padding:28px 20px 26px;display:flex;flex-direction:column;}
-.jz-badge{
-  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  padding:6px 14px;margin-bottom:18px;
-  background:rgba(var(--jz-accent-rgb),0.14);border:1px solid var(--jz-accent);
-  color:var(--jz-accent);
-  font-size:0.5rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
-}
-.jz-badge .pulse{width:5px;height:5px;background:var(--jz-accent);border-radius:50%;animation:pulse 2s infinite;}
-.jz-id{display:flex;align-items:center;gap:16px;margin-bottom:14px;}
-.jz-avatar{
-  flex-shrink:0;display:block;width:72px;height:72px;
-  border-radius:50%;overflow:hidden;
-  border:2px solid var(--jz-accent);
-  box-shadow:0 0 0 3px rgba(var(--gold-rgb),0.12),0 0 24px rgba(var(--jz-accent-rgb),0.35);
-}
-.jz-avatar img{display:block;width:100%;height:100%;object-fit:cover;}
-.jz-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,8vw,2.8rem);font-weight:700;color:var(--white);line-height:1;letter-spacing:-0.4px;}
-.jz-role{margin-top:7px;font-size:0.52rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--jz-accent-light);}
-.jz-role span{display:block;margin-top:4px;color:rgba(240,237,232,0.5);font-weight:500;letter-spacing:1.5px;text-transform:none;}
-.jz-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:rgba(240,237,232,0.82);line-height:1.5;margin-bottom:18px;}
-.jz-notice{
-  margin-bottom:20px;padding:12px 14px;
-  background:rgba(var(--gold-rgb),0.07);
-  border:1px solid rgba(var(--gold-rgb),0.45);border-left:3px solid var(--gold);
-}
-.jz-notice-title{font-size:0.52rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
-.jz-notice p{font-size:0.78rem;line-height:1.55;color:var(--text);}
-.jz-notice strong{color:var(--white);font-weight:600;}
-.jz-label{font-size:0.5rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--jz-accent);margin-bottom:10px;}
-.jz-services{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
-.jz-services li{
-  border:1px solid rgba(var(--jz-accent-rgb),0.4);background:rgba(var(--jz-accent-rgb),0.06);
-  color:var(--text);padding:8px 11px;
-  font-size:0.54rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-}
-.jz-meta{
-  display:grid;grid-template-columns:1fr;gap:14px;
-  padding:18px 0;margin-bottom:22px;
-  border-top:1px dashed rgba(var(--jz-accent-rgb),0.3);
-  border-bottom:1px dashed rgba(var(--jz-accent-rgb),0.3);
-}
-.jz-meta-item{display:flex;flex-direction:column;gap:4px;}
-.jz-meta-label{font-size:0.5rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--jz-accent);}
-.jz-meta-val{font-size:0.82rem;color:var(--text);line-height:1.55;}
-.jz-meta-val strong{color:var(--white);font-weight:600;}
-.jz-meta-val a{color:var(--jz-accent-light);text-decoration:underline;text-underline-offset:3px;}
-.jz-cta-row{display:flex;flex-direction:column;gap:10px;}
-.jz-cta-row .btn-gold,.jz-cta-row .btn-ghost,.jz-soon{justify-content:center;text-align:center;}
-.jz-cta-row .btn-gold{background:var(--jz-accent);color:#060606;}
-.jz-cta-row .btn-gold:hover{background:var(--gold-light);box-shadow:0 8px 30px rgba(var(--jz-accent-rgb),0.35);}
-.jz-cta-row .btn-ghost{color:var(--jz-accent-light);border-color:rgba(var(--gold-rgb),0.28);}
-.jz-cta-row .btn-ghost:hover{color:var(--jz-accent);border-color:var(--jz-accent);}
-.jz-soon{
-  padding:14px 32px;
-  font-family:'Montserrat',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
-  background:transparent;color:rgba(240,237,232,0.5);
-  border:1px dashed rgba(240,237,232,0.25);
-  cursor:not-allowed;
-}
-.jz-gallery{grid-area:gallery;padding:0 20px 26px;}
-.jz-shot{display:block;max-width:260px;border:1px solid rgba(var(--jz-accent-rgb),0.35);transition:border-color 0.2s,transform 0.2s;}
-.jz-shot:hover{border-color:var(--jz-accent);transform:translateY(-2px);}
-.jz-shot img{display:block;width:100%;height:auto;}
-.jz-shot-cap{display:block;margin-top:8px;font-size:0.55rem;letter-spacing:1px;color:rgba(240,237,232,0.5);}
-@media(min-width:900px){
-  .jz-profile{
-    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-    grid-template-areas:"hero body" "gallery body";
-    grid-template-rows:auto 1fr;
-  }
-  .jz-hero{border-bottom:none;border-right:1px solid rgba(var(--jz-accent-rgb),0.4);}
-  .jz-gallery{border-right:1px solid rgba(var(--jz-accent-rgb),0.4);padding:26px 28px;}
-  .jz-body{padding:40px 44px;}
-  .jz-meta{grid-template-columns:1fr 1fr;gap:14px 28px;}
-  .jz-cta-row{flex-direction:row;flex-wrap:wrap;align-items:center;}
-}
-
-/* ── THEME: thanksgiving — html.theme-thanksgiving, set by js/promos.js for
-   the "thanksgiving-2026" window (Nov 16–30, 2026 Central). Warms the gold
-   and deepens the blacks toward brown; burnt orange is an accent only, so
-   the black + gold brand still reads. ── */
-html.theme-thanksgiving{
-  --gold:#D9A441;
-  --gold-rgb:217,164,65;
-  --gold-light:#ECC172;
-  --black:#0A0706;
-  --dark:#120C08;
-  --card:#150F0A;
-  --card2:#1C140E;
-  --muted:#80705F;
-  --tg-orange:#D2691E;
-  --tg-orange-rgb:210,105,30;
-}
-html.theme-thanksgiving body{background:radial-gradient(ellipse 120% 55% at 50% 0%,#2A160A 0%,var(--black) 70%) fixed,var(--black);}
-html.theme-thanksgiving .hero-bg{background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(var(--tg-orange-rgb),0.12) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(var(--gold-rgb),0.05) 0%,transparent 60%),#0B0705;}
-html.theme-thanksgiving .site-banner{background:linear-gradient(90deg,#C8601E 0%,#E2B25A 50%,#C8601E 100%);}
-html.theme-thanksgiving .ticker{background:linear-gradient(90deg,#D9A441 0%,#D2691E 50%,#D9A441 100%);}
-html.theme-thanksgiving .sec-eyebrow::before{background:var(--tg-orange);}
-html.theme-thanksgiving nav.scrolled{background:rgba(12,8,5,0.96);}
-.tg-leaves{position:fixed;inset:0;z-index:450;pointer-events:none;overflow:hidden;}
-.tg-leaf{position:absolute;top:-40px;opacity:0;animation:tg-fall linear infinite;}
-.tg-leaf-sway{opacity:.4;animation:tg-sway ease-in-out infinite alternate;}
-.tg-leaf-sway svg{display:block;width:100%;height:100%;fill:currentColor;}
-@keyframes tg-fall{0%{transform:translateY(0);opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{transform:translateY(calc(100vh + 80px));opacity:0;}}
-@keyframes tg-sway{from{transform:translateX(-22px) rotate(-35deg);}to{transform:translateX(22px) rotate(40deg);}}
-@media (prefers-reduced-motion: reduce){.tg-leaves{display:none;}}
+html.theme-christmas body{background:radial-gradient(ellipse 120% 55% at 50% 0%,#0F2A1C 0%,var(--black) 70%) fixed,var(--black);}
+html.theme-christmas .hero-bg{background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(var(--xm-red-rgb),0.10) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 50% 100%,rgba(var(--xm-green-rgb),0.18) 0%,transparent 60%),#050906;}
+html.theme-christmas .site-banner{background:linear-gradient(90deg,#A50E26 0%,#D4AF37 50%,#A50E26 100%);}
+html.theme-christmas .ticker{background:linear-gradient(90deg,#1F5C3A 0%,#D4AF37 50%,#1F5C3A 100%);}
+html.theme-christmas .sec-eyebrow::before{background:var(--xm-red);}
+html.theme-christmas nav.scrolled{background:rgba(5,10,7,0.96);}
+.xm-snow{position:fixed;inset:0;z-index:450;pointer-events:none;overflow:hidden;}
+.xm-flake{position:absolute;top:-40px;opacity:0;color:#fff;line-height:1;animation:xm-fall linear infinite;}
+.xm-flake-sway{display:block;opacity:.45;animation:xm-sway ease-in-out infinite alternate;}
+@keyframes xm-fall{0%{transform:translateY(0);opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{transform:translateY(calc(100vh + 80px));opacity:0;}}
+@keyframes xm-sway{from{transform:translateX(-18px) rotate(-30deg);}to{transform:translateX(18px) rotate(30deg);}}
+@media (prefers-reduced-motion: reduce){.xm-snow{display:none;}}
 </style>
 <script>
 /* HALLOWEEN — turns the theme on Oct 1–31 (visitor's local time).
@@ -1443,17 +1338,16 @@ html.theme-thanksgiving nav.scrolled{background:rgba(12,8,5,0.96);}
       </div>
     </article>
 
-    <!-- JAASLYCEZZ — Professional Barber (she/her). Joined Nov 2026. Full profile
-         sits below the grid at #jaaslycezz. No online booking yet, so her card
-         links to the profile instead of a booking page (data-no-intercept skips
-         the membership promo modal that wraps the other Book buttons). -->
+    <!-- JAASLYCEZZ — Professional Barber (she/her). Joined Nov 2026. No online
+         booking yet, so her card calls her directly instead of opening a booking
+         page (data-no-intercept skips the membership promo modal that wraps the
+         other Book buttons). -->
     <article class="artist-card reveal d9" id="jaaslycezz-card" aria-label="Jaaslycezz - Professional Barber at iSlay Studios">
       <div class="ac-img">
         <picture>
           <source type="image/webp" srcset="images/barbers/jaaslycezz/headshot-card-360.webp 360w, images/barbers/jaaslycezz/headshot-card-660.webp 660w" sizes="(max-width: 1024px) 50vw, 340px">
           <img src="images/barbers/jaaslycezz/headshot-card-660.jpg" srcset="images/barbers/jaaslycezz/headshot-card-360.jpg 360w, images/barbers/jaaslycezz/headshot-card-660.jpg 660w" sizes="(max-width: 1024px) 50vw, 340px" width="660" height="880" loading="lazy" decoding="async" alt="Jaaslycezz, professional barber at iSlay Studios specializing in fades, razor lineups, beard trims and facials in Bridgeton MO">
         </picture>
-        <span class="ac-new-badge">New</span>
         <div class="ac-overlay"></div>
         <div class="ac-info">
           <div class="ac-tag">Professional Barber</div>
@@ -1461,90 +1355,13 @@ html.theme-thanksgiving nav.scrolled{background:rgba(12,8,5,0.96);}
           <div class="ac-services">Fades &middot; Lineups &middot; Beard Trims &middot; Facials</div>
           <p class="ac-bio">Sharp cuts, clean fades, precision grooming. Walk-ins welcome.</p>
           <div style="display:flex;align-items:center;gap:6px;">
-            <a href="#jaaslycezz" class="ac-book" data-no-intercept>Profile &rarr;</a>
+            <a href="tel:+16366734864" class="ac-book" data-no-intercept>Call Jaaslycezz &rarr;</a>
           </div>
         </div>
       </div>
     </article>
 
   </div>
-
-  <!-- JAASLYCEZZ — profile panel (permanent). The New Barber Alert intro's
-       "Meet Jaaslycezz" button scrolls here. The price notice removes itself
-       after 11:59 PM Central on Nov 22, 2026 via data-show-until (js/promos.js). -->
-  <article class="jz-profile reveal" id="jaaslycezz" aria-labelledby="jz-name">
-    <div class="jz-hero">
-      <picture>
-        <source type="image/webp" srcset="images/barbers/jaaslycezz/banner-800.webp 800w, images/barbers/jaaslycezz/banner-1456.webp 1456w" sizes="(min-width: 1400px) 670px, (min-width: 900px) 52vw, 100vw">
-        <img src="images/barbers/jaaslycezz/banner-800.jpg" srcset="images/barbers/jaaslycezz/banner-800.jpg 800w, images/barbers/jaaslycezz/banner-1456.jpg 1456w" sizes="(min-width: 1400px) 670px, (min-width: 900px) 52vw, 100vw" width="1456" height="832" loading="lazy" decoding="async" alt="Jaaslycezz professional barber banner: sharp cuts, clean fades, precision grooming. Instagram @jaaslycezz, phone 636-673-4864. Appointments and walk-ins welcome.">
-      </picture>
-    </div>
-
-    <div class="jz-body">
-      <span class="jz-badge"><span class="pulse"></span>New to iSlay</span>
-      <div class="jz-id">
-        <picture class="jz-avatar">
-          <source type="image/webp" srcset="images/barbers/jaaslycezz/headshot-avatar-160.webp 160w, images/barbers/jaaslycezz/headshot-avatar-360.webp 360w" sizes="72px">
-          <img src="images/barbers/jaaslycezz/headshot-avatar-160.jpg" srcset="images/barbers/jaaslycezz/headshot-avatar-160.jpg 160w, images/barbers/jaaslycezz/headshot-avatar-360.jpg 360w" sizes="72px" width="160" height="160" loading="lazy" decoding="async" alt="">
-        </picture>
-        <div>
-          <h3 class="jz-name" id="jz-name">Jaaslycezz</h3>
-          <div class="jz-role">Professional Barber <span>she/her</span></div>
-        </div>
-      </div>
-      <p class="jz-tagline">Sharp Cuts &bull; Clean Fades &bull; Precision Grooming</p>
-
-      <div class="jz-notice" role="note" data-show-until="2026-11-22T23:59">
-        <div class="jz-notice-title">Price Increase Notice</div>
-        <p>New service pricing takes effect <strong>November 23, 2026</strong>. Get in before then to lock in current prices.</p>
-      </div>
-
-      <div class="jz-label">Services</div>
-      <ul class="jz-services" aria-label="Services">
-        <li>Haircuts &amp; Fades</li>
-        <li>Razor Lineups &amp; Beard Trims</li>
-        <li>Luxury Facials &amp; Skincare</li>
-        <li>Hot Towels &amp; Steam Treatments</li>
-        <li>Enhancements &amp; More</li>
-      </ul>
-
-      <div class="jz-meta">
-        <div class="jz-meta-item">
-          <span class="jz-meta-label">Availability</span>
-          <span class="jz-meta-val"><strong>Early mornings, overnight &amp; after-hours</strong><br>The shop has 24/7 access</span>
-        </div>
-        <div class="jz-meta-item">
-          <span class="jz-meta-label">Walk-Ins</span>
-          <span class="jz-meta-val"><strong>Walk-ins welcome</strong><br>Online booking coming soon</span>
-        </div>
-        <div class="jz-meta-item">
-          <span class="jz-meta-label">Where</span>
-          <span class="jz-meta-val"><strong>iSlay Studios</strong><br><a href="https://www.google.com/maps/search/?api=1&amp;query=iSlay%20Studios%2011726%20St.%20Charles%20Rock%20Road%20Suite%20F%2C%20Bridgeton%2C%20MO%2063044" target="_blank" rel="noopener">11726 St. Charles Rock Road, Suite F<br>Bridgeton, MO 63044</a></span>
-        </div>
-        <div class="jz-meta-item">
-          <span class="jz-meta-label">Contact</span>
-          <span class="jz-meta-val"><a href="tel:+16366734864">(636) 673-4864</a><br><a href="https://instagram.com/jaaslycezz" target="_blank" rel="noopener">@jaaslycezz</a></span>
-        </div>
-      </div>
-
-      <div class="jz-cta-row">
-        <a href="tel:+16366734864" class="btn-gold">Call &middot; (636) 673-4864</a>
-        <a href="https://instagram.com/jaaslycezz" target="_blank" rel="noopener" class="btn-ghost">@jaaslycezz on IG</a>
-        <button type="button" class="jz-soon" disabled>Booking Coming Soon</button>
-      </div>
-    </div>
-
-    <div class="jz-gallery">
-      <div class="jz-label">Gallery</div>
-      <a href="images/barbers/jaaslycezz/flyer-islay-1080.jpg" target="_blank" rel="noopener" class="jz-shot">
-        <picture>
-          <source type="image/webp" srcset="images/barbers/jaaslycezz/flyer-islay-540.webp 540w, images/barbers/jaaslycezz/flyer-islay-1080.webp 1080w" sizes="260px">
-          <img src="images/barbers/jaaslycezz/flyer-islay-540.jpg" srcset="images/barbers/jaaslycezz/flyer-islay-540.jpg 540w, images/barbers/jaaslycezz/flyer-islay-1080.jpg 1080w" sizes="260px" width="1080" height="1350" loading="lazy" decoding="async" alt="iSlay Studios flyer welcoming Jaaslycezz, professional barber, now in the chair. Services: haircuts and fades, razor lineups and beard trims, luxury facials and skincare, hot towels and steam, enhancements and more. Walk-ins welcome, early mornings, overnight and after-hours. Call (636) 673-4864, Instagram @jaaslycezz, 11726 St. Charles Rock Rd, Suite F, Bridgeton, MO 63044.">
-        </picture>
-      </a>
-      <span class="jz-shot-cap">Tap to view the full flyer</span>
-    </div>
-  </article>
 </section>
 
 <!-- ══ MERCH — Take iSlay home ══ -->
